@@ -5,55 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Панель ведущего - {{ room.room_code }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        .management-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .management-buttons a,
-        .management-buttons button {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-align: center;
-            text-decoration: none;
-            display: block;
-            transition: all 0.3s;
-        }
-        .btn-music {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            border: none;
-        }
-        .btn-music:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
-        }
-        .btn-questions {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            border: none;
-        }
-        .btn-questions:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
-        }
-        .tracks-info {
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 15px;
-            font-size: 0.9rem;
-            color: #666;
-        }
-        .tracks-info strong {
-            color: #667eea;
-        }
-    </style>
 </head>
 <body>
     <div class="container">
@@ -61,7 +12,7 @@
 
         <div class="host-panel">
             <div class="info-card">
-                <h3> Информация</h3>
+                <h3>📋 Информация</h3>
                 <p><strong>Код комнаты:</strong></p>
                 <div class="room-code">{{ room.room_code }}</div>
                 <p><strong>Тип игры:</strong> {{ room.game_type }}</p>
@@ -82,23 +33,22 @@
 
                 <!-- Информация о загруженных треках -->
                 <div class="tracks-info" id="tracks-info">
-                     Загруженных треков: <strong id="tracks-count">0</strong>
+                    🎵 Загруженных треков: <strong id="tracks-count">0</strong>
                 </div>
 
-                <!-- Кнопки управления -->
+                <!-- 🔥 Кнопки управления С room_code -->
                 <div class="management-buttons">
                     {% if room.status == 'waiting' %}
-                    <button onclick="startGame()" class="btn btn-host">🚀 Начать игру</button>
-                    {% else %}
-                    <button onclick="nextQuestion()" class="btn btn-primary">➡️ Следующий вопрос</button>
+                    <button onclick="startGame()" class="btn btn-host">Начать игру</button>
                     {% endif %}
 
-                    <a href="{{ url_for('api.host_music') }}" class="btn-music">
-                        🎵 Управление музыкой
+                    <!-- 🔥 Передаём room_code в ссылках -->
+                    <a href="{{ url_for('api.host_music', room_code=room.room_code) }}" class="btn btn-music">
+                        Управление музыкой
                     </a>
 
-                    <a href="{{ url_for('admin.admin_questions') }}" class="btn-questions">
-                        📝 Управление вопросами
+                    <a href="{{ url_for('admin.admin_questions', room_code=room.room_code) }}" class="btn btn-questions">
+                        Управление вопросами
                     </a>
                 </div>
             </div>
@@ -106,7 +56,7 @@
             <div class="game-screen" id="game-screen">
                 {% if room.status == 'waiting' %}
                 <div>
-                    <h2> Ожидание игроков...</h2>
+                    <h2>⏳ Ожидание игроков...</h2>
                     <p style="font-size: 1.2rem;">Покажите код комнаты игрокам</p>
                 </div>
                 {% else %}
@@ -147,7 +97,6 @@
                 const tracks = await response.json();
                 document.getElementById('tracks-count').textContent = tracks.length;
 
-                // Предупреждение если нет треков для музыкальной игры
                 const gameType = '{{ room.game_type }}';
                 if ((gameType === 'music_test' || gameType === 'guess_melody') && tracks.length === 0) {
                     document.getElementById('tracks-info').innerHTML =
@@ -180,7 +129,6 @@
                 });
         }, 3000);
 
-        // Загружаем количество треков при открытии
         loadTracksCount();
     </script>
 </body>

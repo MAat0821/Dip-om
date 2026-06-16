@@ -344,3 +344,26 @@ def delete_music(track_id):
     db.session.delete(track)
     db.session.commit()
     return jsonify({'success': True})
+
+
+@api_bp.route('/api/room/<room_code>/game-info')
+def get_game_info(room_code):
+    """Получить информацию о количестве вопросов/треков для игры"""
+    room = GameRoom.query.filter_by(room_code=room_code).first_or_404()
+
+    if room.game_type in ['music_test', 'guess_melody']:
+        # Для музыкальных игр считаем треки
+        tracks_count = MusicTrack.query.filter_by(is_active=True).count()
+        return jsonify({
+            'game_type': room.game_type,
+            'total_rounds': tracks_count,
+            'has_content': tracks_count > 0
+        })
+    else:
+        # Для обычных викторин считаем вопросы
+        questions_count = Question.query.count()
+        return jsonify({
+            'game_type': room.game_type,
+            'total_rounds': questions_count,
+            'has_content': questions_count > 0
+        })

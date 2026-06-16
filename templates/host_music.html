@@ -15,152 +15,154 @@
         .upload-card, .tracks-list {
             background: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
         .form-group {
             margin-bottom: 15px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: #333;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #444;
+            font-size: 0.95rem;
         }
         .form-control {
             width: 100%;
-            padding: 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
             font-size: 1rem;
-            box-sizing: border-box;
             font-family: inherit;
-            transition: all 0.3s;
+            transition: border-color 0.2s;
+            background: #fff;
         }
         .form-control:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.15);
         }
         .track-item {
             background: #f8f9fa;
             padding: 15px;
-            border-radius: 10px;
+            border-radius: 6px;
             margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            transition: all 0.3s;
+            transition: background 0.2s;
         }
         .track-item:hover {
-            background: #e9ecef;
-            transform: translateX(5px);
+            background: #eef2f7;
         }
         .track-info {
             flex: 1;
         }
         .track-title {
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #222;
+            margin-bottom: 3px;
         }
         .track-artist {
             color: #666;
-            font-size: 0.9rem;
-            margin-top: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
         }
         .track-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
         .btn-sm {
-            padding: 8px 15px;
-            font-size: 0.9rem;
+            padding: 6px 12px;
+            font-size: 0.85rem;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background 0.2s;
         }
         .btn-danger {
-            background: #dc3545;
+            background: #e74c3c;
             color: white;
         }
         .btn-danger:hover {
-            background: #c82333;
-            transform: scale(1.05);
+            background: #c0392b;
         }
         audio {
             width: 100%;
-            margin-top: 10px;
+            margin-top: 8px;
         }
         .navigation-buttons {
-            margin-top: 30px;
+            margin-top: 25px;
             display: flex;
-            gap: 15px;
+            gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
         }
         .btn-nav {
-            padding: 12px 30px;
-            border-radius: 10px;
+            padding: 10px 25px;
+            border-radius: 6px;
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
+            font-weight: 500;
+            transition: background 0.2s;
             display: inline-block;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
         .btn-back-host {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #4a90e2;
             color: white;
         }
         .btn-back-host:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            background: #357abd;
+            color: white;
+            text-decoration: none;
         }
         .btn-back-home {
-            background: #6c757d;
+            background: #757575;
             color: white;
         }
         .btn-back-home:hover {
-            background: #5a6268;
-            transform: translateY(-2px);
+            background: #616161;
+            color: white;
+            text-decoration: none;
         }
         .empty-state {
             text-align: center;
-            padding: 40px;
-            color: #999;
+            padding: 30px;
+            color: #888;
         }
         .empty-state .icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
         }
         .status-message {
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 15px;
-            font-size: 0.95rem;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.9rem;
         }
         .status-success {
-            background: #d4edda;
-            color: #155724;
+            background: #e8f5e9;
+            color: #2e7d32;
         }
         .status-error {
-            background: #f8d7da;
-            color: #721c24;
+            background: #ffebee;
+            color: #c62828;
         }
         .status-loading {
-            background: #d1ecf1;
-            color: #0c5460;
+            background: #e3f2fd;
+            color: #1565c0;
         }
         .tracks-count {
-            background: #667eea;
+            background: #4a90e2;
             color: white;
-            padding: 3px 10px;
-            border-radius: 15px;
-            font-size: 0.9rem;
-            margin-left: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-left: 8px;
         }
 
         /* Адаптивность */
@@ -229,7 +231,7 @@
             </a>
             {% endif %}
             <a href="{{ url_for('api.index') }}" class="btn-nav btn-back-home">
-                 На главную
+                🏠 На главную
             </a>
         </div>
     </div>
@@ -290,7 +292,6 @@
             const statusDiv = document.getElementById('upload-status');
             const submitBtn = this.querySelector('button[type="submit"]');
 
-            // Блокируем кнопку на время загрузки
             submitBtn.disabled = true;
             submitBtn.textContent = '⏳ Загрузка...';
             statusDiv.innerHTML = '<div class="status-message status-loading">⏳ Загрузка файла...</div>';
@@ -306,9 +307,8 @@
                 if (result.success) {
                     statusDiv.innerHTML = '<div class="status-message status-success">✅ Трек успешно загружен!</div>';
                     this.reset();
-                    loadTracks(); // Обновляем список
+                    loadTracks();
 
-                    // Скрываем сообщение через 3 секунды
                     setTimeout(() => {
                         statusDiv.innerHTML = '';
                     }, 3000);
@@ -318,7 +318,6 @@
             } catch (error) {
                 statusDiv.innerHTML = `<div class="status-message status-error">❌ Ошибка сети: ${error}</div>`;
             } finally {
-                // Разблокируем кнопку
                 submitBtn.disabled = false;
                 submitBtn.textContent = '📤 Загрузить';
             }
@@ -336,7 +335,7 @@
                 const result = await response.json();
 
                 if (result.success) {
-                    loadTracks(); // Обновляем список
+                    loadTracks();
                 } else {
                     alert('Ошибка удаления: ' + (result.error || 'неизвестная ошибка'));
                 }
@@ -345,7 +344,6 @@
             }
         }
 
-        // Загружаем треки при открытии страницы
         loadTracks();
     </script>
 </body>

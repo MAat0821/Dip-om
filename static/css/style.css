@@ -223,3 +223,115 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+/* ===== КНОПКИ УПРАВЛЕНИЯ ===== */
+.management-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.management-buttons button,
+.management-buttons a {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: white;
+}
+
+.management-buttons button:hover,
+.management-buttons a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    color: white;
+}
+
+/* Кнопка "Начать игру" */
+.btn-host {
+    background: #5cb85c;
+}
+
+.btn-host:hover {
+    background: #4cae4c;
+    color: white;
+}
+
+/* Кнопка "Следующий вопрос" */
+.btn-primary {
+    background: #4a90e2;
+}
+
+.btn-primary:hover {
+    background: #357abd;
+    color: white;
+}
+
+/* Кнопка "Управление музыкой" */
+.btn-music {
+    background: #e91e63;
+}
+
+.btn-music:hover {
+    background: #c2185b;
+    color: white;
+}
+
+/* Кнопка "Управление вопросами" */
+.btn-questions {
+    background: #ff9800;
+}
+
+.btn-questions:hover {
+    background: #f57c00;
+    color: white;
+}
+
+.btn-host:hover {
+    background: #4cae4c;
+    border-color: #4cae4c;
+    color: white;
+    box-shadow: 0 4px 8px rgba(92, 184, 92, 0.3);
+}
+
+/* Кнопка "Управление музыкой" */
+.btn-music {
+    background: #e91e63;
+    color: white;
+    border-color: #e91e63;
+}
+
+.btn-music:hover {
+    background: #c2185b;
+    border-color: #c2185b;
+    color: white;
+    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+}
+
+/* Кнопка "Управление вопросами" */
+.btn-questions {
+    background: #2196f3;
+    color: white;
+    border-color: #2196f3;
+}
+
+.btn-questions:hover {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: white;
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}

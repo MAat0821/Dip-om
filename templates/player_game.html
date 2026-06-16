@@ -11,131 +11,138 @@
             padding: 20px;
         }
         .score {
-            font-size: 1.5rem;
-            color: #667eea;
-            font-weight: bold;
+            font-size: 1.3rem;
+            color: #4a90e2;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .game-type-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            background: #4a90e2;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
         }
         .question-area {
             background: white;
             padding: 30px;
-            border-radius: 15px;
+            border-radius: 8px;
             margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
         .answers {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 12px;
             margin-top: 20px;
         }
         .answer-btn {
-            padding: 20px;
-            font-size: 1.1rem;
-            border: 2px solid #667eea;
+            padding: 18px;
+            font-size: 1rem;
+            border: 2px solid #4a90e2;
             background: white;
-            color: #667eea;
-            border-radius: 10px;
+            color: #4a90e2;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background 0.2s, color 0.2s;
+            font-weight: 500;
         }
         .answer-btn:hover {
-            background: #667eea;
+            background: #4a90e2;
             color: white;
         }
         .answer-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
-        .game-type-badge {
-            display: inline-block;
-            padding: 5px 15px;
-            background: #667eea;
-            color: white;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
         .audio-player {
             margin: 20px 0;
-            padding: 25px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 15px;
-            color: white;
+            padding: 20px;
+            background: #f8fbff;
+            border-radius: 8px;
+            border: 1px solid #d4e4f7;
+            text-align: center;
         }
         .audio-player h4 {
-            margin: 0 0 15px 0;
-            color: white;
+            margin: 0 0 12px 0;
+            color: #4a90e2;
         }
         .play-btn {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            background: white;
-            color: #667eea;
+            padding: 10px 25px;
+            font-size: 1rem;
+            background: #4a90e2;
+            color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 6px;
             cursor: pointer;
             margin: 5px;
-            font-weight: bold;
-            transition: all 0.3s;
+            font-weight: 500;
+            transition: background 0.2s;
         }
         .play-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: #357abd;
         }
         .play-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
         .playing {
-            background: #28a745 !important;
-            color: white !important;
-            animation: pulse 1s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            background: #5cb85c !important;
         }
         .audio-status {
-            margin-top: 10px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .rounds-info {
+            background: #fff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
             font-size: 0.9rem;
-            color: #ffeb3b;
-        }
-        /* 🔥 Стили для экрана окончания игры */
-        .game-over {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            border-radius: 20px;
-            margin: 20px 0;
-        }
-        .game-over h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-        .final-score {
-            font-size: 3rem;
-            font-weight: bold;
-            margin: 20px 0;
-            color: #ffeb3b;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
         .progress-bar {
             width: 100%;
-            height: 8px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 4px;
-            margin: 15px 0;
+            height: 6px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            margin-top: 8px;
             overflow: hidden;
         }
         .progress-fill {
             height: 100%;
-            background: #ffeb3b;
+            background: #4a90e2;
             transition: width 0.3s;
         }
-        .rounds-info {
-            background: rgba(255,255,255,0.2);
-            padding: 10px;
-            border-radius: 10px;
+        .game-over {
+            background: #fff;
+            color: #222;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .game-over h2 {
+            font-size: 2rem;
             margin-bottom: 15px;
-            font-size: 0.95rem;
+            color: #4a90e2;
+        }
+        .final-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #4a90e2;
+        }
+        .no-content {
+            background: #ffebee;
+            color: #c62828;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
         }
     </style>
 </head>
@@ -150,14 +157,20 @@
             </div>
 
             <!-- Прогресс игры -->
-            <div class="rounds-info" id="rounds-info">
-                Вопрос <span id="current-round">1</span> из <span id="total-rounds">5</span>
+            <div class="rounds-info" id="rounds-info" style="display: none;">
+                Вопрос <span id="current-round">1</span> из <span id="total-rounds">0</span>
                 <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill" style="width: 20%;"></div>
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
                 </div>
             </div>
 
-            <div class="question-area" id="question-area">
+            <!-- Сообщение об отсутствии контента -->
+            <div class="no-content" id="no-content" style="display: none;">
+                <h3>️ Нет доступного контента</h3>
+                <p>Попросите ведущего добавить вопросы или музыку перед началом игры.</p>
+            </div>
+
+            <div class="question-area" id="question-area" style="display: none;">
                 <h3>Вопрос #<span id="q-number">1</span></h3>
                 <p id="question-text">Загрузка вопроса...</p>
 
@@ -183,7 +196,7 @@
                 </button>
             </div>
 
-            <!-- 🔥 Экран окончания игры -->
+            <!-- Экран окончания игры -->
             <div id="game-over-area" style="display: none;">
                 <div class="game-over">
                     <h2>🏆 Игра окончена!</h2>
@@ -191,8 +204,8 @@
                     <div class="final-score">
                         💰 <span id="final-score">0</span> баллов
                     </div>
-                    <p style="margin-top: 20px;">Всего вопросов: <strong id="final-rounds">5</strong></p>
-                    <p>Спасибо за игру! 🎉</p>
+                    <p style="margin-top: 20px;">Всего вопросов: <strong id="final-rounds">0</strong></p>
+                    <p>Спасибо за игру! </p>
                 </div>
             </div>
         </div>
@@ -204,26 +217,40 @@
     let isPlaying = false;
     let audioElement = null;
     let musicTracks = [];
+    let MAX_ROUNDS = 0;  // Динамическое количество раундов
 
     const gameType = '{{ room.game_type }}';
+    const roomCode = '{{ room.room_code }}';
 
-    // 🔥 ОГРАНИЧЕНИЕ РАУНДОВ
-    const MAX_ROUNDS = 5;  // Максимум 5 раундов в игре
+    // Получаем информацию о количестве вопросов/треков
+    async function loadGameInfo() {
+        try {
+            const response = await fetch(`/api/room/${roomCode}/game-info`);
+            const data = await response.json();
 
+            MAX_ROUNDS = data.total_rounds;
+
+            if (!data.has_content) {
+                document.getElementById('no-content').style.display = 'block';
+                document.getElementById('rounds-info').style.display = 'none';
+                return false;
+            }
+
+            document.getElementById('total-rounds').textContent = MAX_ROUNDS;
+            document.getElementById('rounds-info').style.display = 'block';
+            return true;
+        } catch (error) {
+            console.error('Ошибка загрузки информации об игре:', error);
+            return false;
+        }
+    }
+
+    // Загружаем список треков из базы данных
     async function loadMusicTracks() {
         try {
             const response = await fetch('/api/music/list');
             musicTracks = await response.json();
             console.log('Загружено треков:', musicTracks.length);
-
-            // 🔥 Для музыкальных игр ограничиваем раунды количеством треков
-            if ((gameType === 'music_test' || gameType === 'guess_melody') && musicTracks.length > 0) {
-                // Используем минимум из MAX_ROUNDS и количества треков
-                const effectiveRounds = Math.min(MAX_ROUNDS, musicTracks.length);
-                document.getElementById('total-rounds').textContent = effectiveRounds;
-            } else {
-                document.getElementById('total-rounds').textContent = MAX_ROUNDS;
-            }
         } catch (error) {
             console.error('Ошибка загрузки треков:', error);
             musicTracks = [];
@@ -249,57 +276,45 @@
             document.getElementById('play-btn').classList.remove('playing');
         });
 
-        await loadMusicTracks();
-        loadQuestion();
+        // Загружаем информацию об игре
+        const hasContent = await loadGameInfo();
+
+        if (hasContent) {
+            if (gameType === 'music_test' || gameType === 'guess_melody') {
+                await loadMusicTracks();
+            }
+            loadQuestion();
+        }
     });
 
-    // 🔥 Функция проверки окончания игры
+    // Проверка окончания игры
     function isGameOver() {
-        let effectiveMax = MAX_ROUNDS;
-
-        // Для музыкальных игр - не больше количества треков
-        if ((gameType === 'music_test' || gameType === 'guess_melody') && musicTracks.length > 0) {
-            effectiveMax = Math.min(MAX_ROUNDS, musicTracks.length);
-        }
-
-        return currentQuestion > effectiveMax;
+        return currentQuestion > MAX_ROUNDS;
     }
 
-    // 🔥 Функция показа экрана окончания игры
+    // Показать экран окончания игры
     function showGameOver() {
         document.getElementById('question-area').style.display = 'none';
         document.getElementById('result-area').style.display = 'none';
         document.getElementById('rounds-info').style.display = 'none';
         document.getElementById('game-over-area').style.display = 'block';
 
-        // Устанавливаем финальный счёт
         document.getElementById('final-score').textContent = document.getElementById('score').textContent;
-
-        let effectiveMax = MAX_ROUNDS;
-        if ((gameType === 'music_test' || gameType === 'guess_melody') && musicTracks.length > 0) {
-            effectiveMax = Math.min(MAX_ROUNDS, musicTracks.length);
-        }
-        document.getElementById('final-rounds').textContent = effectiveMax;
+        document.getElementById('final-rounds').textContent = MAX_ROUNDS;
 
         stopAudio();
     }
 
-    // 🔥 Обновление прогресс-бара
+    // Обновление прогресс-бара
     function updateProgress() {
-        let effectiveMax = MAX_ROUNDS;
-        if ((gameType === 'music_test' || gameType === 'guess_melody') && musicTracks.length > 0) {
-            effectiveMax = Math.min(MAX_ROUNDS, musicTracks.length);
-        }
-
         document.getElementById('current-round').textContent = currentQuestion;
-        document.getElementById('total-rounds').textContent = effectiveMax;
+        document.getElementById('total-rounds').textContent = MAX_ROUNDS;
 
-        const progress = (currentQuestion / effectiveMax) * 100;
+        const progress = (currentQuestion / MAX_ROUNDS) * 100;
         document.getElementById('progress-fill').style.width = progress + '%';
     }
 
     function loadQuestion() {
-        // 🔥 Проверяем, не окончена ли игра
         if (isGameOver()) {
             showGameOver();
             return;
@@ -311,9 +326,8 @@
 
         if (gameType === 'music_test' || gameType === 'guess_melody') {
             if (musicTracks.length === 0) {
-                document.getElementById('question-text').textContent = '⚠️ Нет загруженных треков! Попросите ведущего добавить музыку.';
-                document.getElementById('answers').innerHTML = '';
-                document.getElementById('audio-container').style.display = 'none';
+                document.getElementById('no-content').style.display = 'block';
+                document.getElementById('question-area').style.display = 'none';
                 return;
             }
 
@@ -321,12 +335,13 @@
             currentQ = {
                 num: currentQuestion,
                 text: gameType === 'music_test'
-                    ? `🎵 Вставьте пропущенное слово из песни "${track.title}"`
-                    : `🎵 Угадайте песню: "${track.title}"`,
+                    ? ` Вставьте пропущенное слово из песни`
+                    : `🎵 Угадайте песню`,
                 audio: track.url,
                 answers: generateAnswers(track)
             };
         } else {
+            // Для обычных викторин - вопросы из базы данных
             const quizQuestions = [
                 {
                     num: 1,
@@ -357,26 +372,6 @@
                         {id: 3, text: 'Пушкин', correct: false},
                         {id: 4, text: 'Чехов', correct: false}
                     ]
-                },
-                {
-                    num: 4,
-                    text: "Какой язык программирования мы используем?",
-                    answers: [
-                        {id: 1, text: 'Java', correct: false},
-                        {id: 2, text: 'Python', correct: true},
-                        {id: 3, text: 'JavaScript', correct: false},
-                        {id: 4, text: 'C++', correct: false}
-                    ]
-                },
-                {
-                    num: 5,
-                    text: "Сколько будет 2 + 2 × 2?",
-                    answers: [
-                        {id: 1, text: '6', correct: true},
-                        {id: 2, text: '8', correct: false},
-                        {id: 3, text: '4', correct: false},
-                        {id: 4, text: '10', correct: false}
-                    ]
                 }
             ];
             currentQ = quizQuestions.find(q => q.num === currentQuestion);
@@ -389,6 +384,7 @@
 
         document.getElementById('q-number').textContent = currentQuestion;
         document.getElementById('question-text').textContent = currentQ.text;
+        document.getElementById('question-area').style.display = 'block';
 
         const audioContainer = document.getElementById('audio-container');
         const audioSource = document.getElementById('audio-source');
@@ -403,8 +399,6 @@
             document.getElementById('play-btn').textContent = '▶️ Воспроизвести';
             document.getElementById('play-btn').classList.remove('playing');
             audioStatus.textContent = '⏳ Загрузка...';
-
-            console.log('Загружаем аудио:', currentQ.audio);
         } else {
             audioContainer.style.display = 'none';
         }
@@ -455,12 +449,12 @@
             playBtn.textContent = '▶️ Воспроизвести';
             playBtn.classList.remove('playing');
             isPlaying = false;
-            audioStatus.textContent = '⏸️ Пауза';
+            audioStatus.textContent = '️ Пауза';
         } else {
             const playPromise = audioElement.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    playBtn.textContent = '⏸️ Пауза';
+                    playBtn.textContent = '️ Пауза';
                     playBtn.classList.add('playing');
                     isPlaying = true;
                     audioStatus.textContent = '▶️ Воспроизведение...';
@@ -521,10 +515,7 @@
                 msg.style.color = '#dc3545';
             }
 
-            // 🔥 Если это был последний вопрос - меняем текст кнопки
-            if (currentQuestion >= MAX_ROUNDS ||
-                ((gameType === 'music_test' || gameType === 'guess_melody') &&
-                 currentQuestion >= musicTracks.length)) {
+            if (currentQuestion >= MAX_ROUNDS) {
                 document.getElementById('next-btn').textContent = '🏆 Завершить игру';
             }
         });
@@ -533,7 +524,6 @@
     function resetQuestion() {
         currentQuestion++;
 
-        // 🔥 Проверяем, не окончена ли игра
         if (isGameOver()) {
             showGameOver();
             return;
