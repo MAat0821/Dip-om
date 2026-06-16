@@ -211,18 +211,19 @@
         </div>
     </div>
 
-    <script>
+<script>
     let currentQuestion = 1;
     let hasAnswered = false;
     let isPlaying = false;
     let audioElement = null;
     let musicTracks = [];
-    let MAX_ROUNDS = 0;  // Динамическое количество раундов
+    let gameQuestions = [];  // Вопросы из базы данных
+    let MAX_ROUNDS = 0;
 
     const gameType = '{{ room.game_type }}';
     const roomCode = '{{ room.room_code }}';
 
-    // Получаем информацию о количестве вопросов/треков
+    // Загружаем информацию об игре
     async function loadGameInfo() {
         try {
             const response = await fetch(`/api/room/${roomCode}/game-info`);
@@ -245,12 +246,33 @@
         }
     }
 
-    // Загружаем список треков из базы данных
+    // 🔥 Загружаем вопросы из базы данных
+    async function loadQuestionsFromDB() {
+        try {
+            const response = await fetch(`/api/room/${roomCode}/questions`);
+            gameQuestions = await response.json();
+            console.log('Загружено вопросов:', gameQuestions.length);
+
+            if (gameQuestions.length > 0) {
+                MAX_ROUNDS = gameQuestions.length;
+                document.getElementById('total-rounds').textContent = MAX_ROUNDS;
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки вопросов:', error);
+        }
+    }
+
+    // Загружаем музыку для музыкальных игр
     async function loadMusicTracks() {
         try {
             const response = await fetch('/api/music/list');
             musicTracks = await response.json();
             console.log('Загружено треков:', musicTracks.length);
+
+            if (musicTracks.length > 0) {
+                MAX_ROUNDS = musicTracks.length;
+                document.getElementById('total-rounds').textContent = MAX_ROUNDS;
+            }
         } catch (error) {
             console.error('Ошибка загрузки треков:', error);
             musicTracks = [];
@@ -280,19 +302,23 @@
         const hasContent = await loadGameInfo();
 
         if (hasContent) {
-            if (gameType === 'music_test' || gameType === 'guess_melody') {
+            // 🔥 Загружаем вопросы из базы данных для обычных викторин
+            if (gameType === 'quiz') {
+                await loadQuestionsFromDB();
+            }
+            // Загружаем музыку для музыкальных игр
+            else if (gameType === 'music_test' || gameType === 'guess_melody') {
                 await loadMusicTracks();
             }
+
             loadQuestion();
         }
     });
 
-    // Проверка окончания игры
     function isGameOver() {
         return currentQuestion > MAX_ROUNDS;
     }
 
-    // Показать экран окончания игры
     function showGameOver() {
         document.getElementById('question-area').style.display = 'none';
         document.getElementById('result-area').style.display = 'none';
@@ -305,7 +331,6 @@
         stopAudio();
     }
 
-    // Обновление прогресс-бара
     function updateProgress() {
         document.getElementById('current-round').textContent = currentQuestion;
         document.getElementById('total-rounds').textContent = MAX_ROUNDS;
@@ -322,9 +347,25 @@
 
         updateProgress();
 
-        let currentQ;
+        let currentQ = null;
 
-        if (gameType === 'music_test' || gameType === 'guess_melody') {
+        // 🔥 Для обычных викторин берём вопросы из базы данных
+        if (gameType === 'quiz') {
+            if (gameQuestions.length === 0) {
+                // Если вопросов нет в базе, показываем сообщение
+                document.getElementById('question-text').textContent =
+                    '⚠️ Нет вопросов! Попросите ведущего добавить вопросы.';
+                document.getElementById('answers').innerHTML = '';
+                document.getElementById('audio-container').style.display = 'none';
+                return;
+            }
+
+            // Берём вопрос по индексу (currentQuestion - 1, т.к. нумерация с 0)
+            const questionIndex = (currentQuestion - 1) % gameQuestions.length;
+            currentQ = gameQuestions[questionIndex];
+        }
+        // Для музыкальных игр генерируем вопросы из треков
+        else if (gameType === 'music_test' || gameType === 'guess_melody') {
             if (musicTracks.length === 0) {
                 document.getElementById('no-content').style.display = 'block';
                 document.getElementById('question-area').style.display = 'none';
@@ -335,46 +376,11 @@
             currentQ = {
                 num: currentQuestion,
                 text: gameType === 'music_test'
-                    ? ` Вставьте пропущенное слово из песни`
+                    ? `🎵 Вставьте пропущенное слово из песни`
                     : `🎵 Угадайте песню`,
                 audio: track.url,
                 answers: generateAnswers(track)
             };
-        } else {
-            // Для обычных викторин - вопросы из базы данных
-            const quizQuestions = [
-                {
-                    num: 1,
-                    text: "Столица России?",
-                    answers: [
-                        {id: 1, text: 'Москва', correct: true},
-                        {id: 2, text: 'Санкт-Петербург', correct: false},
-                        {id: 3, text: 'Казань', correct: false},
-                        {id: 4, text: 'Сочи', correct: false}
-                    ]
-                },
-                {
-                    num: 2,
-                    text: "Сколько планет в Солнечной системе?",
-                    answers: [
-                        {id: 1, text: '7', correct: false},
-                        {id: 2, text: '8', correct: true},
-                        {id: 3, text: '9', correct: false},
-                        {id: 4, text: '10', correct: false}
-                    ]
-                },
-                {
-                    num: 3,
-                    text: "Кто написал 'Войну и мир'?",
-                    answers: [
-                        {id: 1, text: 'Достоевский', correct: false},
-                        {id: 2, text: 'Толстой', correct: true},
-                        {id: 3, text: 'Пушкин', correct: false},
-                        {id: 4, text: 'Чехов', correct: false}
-                    ]
-                }
-            ];
-            currentQ = quizQuestions.find(q => q.num === currentQuestion);
         }
 
         if (!currentQ) {
@@ -449,12 +455,12 @@
             playBtn.textContent = '▶️ Воспроизвести';
             playBtn.classList.remove('playing');
             isPlaying = false;
-            audioStatus.textContent = '️ Пауза';
+            audioStatus.textContent = '⏸️ Пауза';
         } else {
             const playPromise = audioElement.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    playBtn.textContent = '️ Пауза';
+                    playBtn.textContent = '⏸️ Пауза';
                     playBtn.classList.add('playing');
                     isPlaying = true;
                     audioStatus.textContent = '▶️ Воспроизведение...';
@@ -534,6 +540,6 @@
         stopAudio();
         loadQuestion();
     }
-    </script>
+</script>
 </body>
 </html>

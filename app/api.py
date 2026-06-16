@@ -367,3 +367,33 @@ def get_game_info(room_code):
             'total_rounds': questions_count,
             'has_content': questions_count > 0
         })
+
+@api_bp.route('/api/room/<room_code>/questions')
+def get_room_questions(room_code):
+        """Получить вопросы для игры (ограничено количеством раундов)"""
+        room = GameRoom.query.filter_by(room_code=room_code).first_or_404()
+
+        # Получаем все вопросы, отсортированные по раундам
+        all_questions = Question.query.order_by(Question.round_number).all()
+
+        # Для музыкальных игр вопросы не нужны (там треки)
+        if room.game_type in ['music_test', 'guess_melody']:
+            return jsonify([])
+
+        # Ограничиваем количество вопросов (по одному на раунд)
+        # Или берём все вопросы из базы
+        questions_data = []
+        for q in all_questions:
+            questions_data.append({
+                'id': q.id,
+                'num': q.round_number,
+                'text': q.text,
+                'answers': [
+                    {'id': 1, 'text': q.correct_answer, 'correct': True},
+                    {'id': 2, 'text': q.variant_1, 'correct': False},
+                    {'id': 3, 'text': q.variant_2, 'correct': False},
+                    {'id': 4, 'text': q.variant_3, 'correct': False},
+                ]
+            })
+
+        return jsonify(questions_data)
