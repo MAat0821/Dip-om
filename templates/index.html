@@ -7,25 +7,93 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>🎵 Квиз "Студенческая весна"</h1>
+    <!-- 🔥 Обёртка для центрирования -->
+    <div class="join-container">
+        <div class="join-card">
+            <h1 class="join-title">🎵 Квиз "Студенческая весна"</h1>
 
-        <!-- Кнопка только для ведущего -->
-        <button class="btn btn-host" onclick="window.location.href='/host/create'">
-             Я Ведущий
-        </button>
+            <!-- Кнопка только для ведущего -->
+            <a href="/host/create" class="host-btn">
+                Я ведущий
+            </a>
 
-        <!-- Форма подключения для игроков -->
-        <div class="join-form">
-            <h3> Присоединиться к игре</h3>
-            <input type="text" id="roomCode" placeholder="Код комнаты" maxlength="6"
-                   style="text-transform: uppercase; text-align: center; font-size: 1.2rem; letter-spacing: 5px;">
-            <input type="text" id="nickname" placeholder="Ваш никнейм">
-            <p id="joinError" class="error-message"></p>
-            <button class="btn btn-player" onclick="joinGame()">Войти в игру</button>
+            <!-- Форма подключения для игроков -->
+            <h2 class="join-title" style="font-size: 1.5rem; margin-top: 20px;">Присоединиться к игре</h2>
+
+            <form class="join-form" id="joinForm" onsubmit="joinGame(event)">
+                <div class="form-group">
+                    <input type="text"
+                           id="roomCode"
+                           class="form-control"
+                           placeholder="Код комнаты"
+                           maxlength="6"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text"
+                           id="nickname"
+                           class="form-control"
+                           placeholder="Ваш никнейм"
+                           required>
+                </div>
+
+                <p id="joinError" class="status-message status-error" style="display: none;"></p>
+
+                <button type="submit" class="join-btn">
+                    Войти в игру
+                </button>
+            </form>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    <script>
+        async function joinGame(event) {
+            event.preventDefault();
+
+            const roomCode = document.getElementById('roomCode').value.trim().toUpperCase();
+            const nickname = document.getElementById('nickname').value.trim();
+            const errorElement = document.getElementById('joinError');
+
+            errorElement.style.display = 'none';
+
+            if (!roomCode || roomCode.length < 4) {
+                showError('Введите корректный код комнаты');
+                return;
+            }
+
+            if (!nickname) {
+                showError('Введите никнейм');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/join', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        room_code: roomCode,
+                        nickname: nickname
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.location.href = `/player/${roomCode}/${data.player_id}`;
+                } else {
+                    showError(data.error || 'Ошибка подключения');
+                }
+            } catch (error) {
+                showError('Ошибка сети: ' + error.message);
+            }
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('joinError');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
 </body>
 </html>

@@ -8,41 +8,29 @@
 </head>
 <body>
     <div class="container">
-        <h1>🎮 Панель ведущего</h1>
+        <h1>Панель ведущего</h1>
 
         <div class="host-panel">
+            <!-- ЛЕВАЯ КОЛОНКА: Информация -->
             <div class="info-card">
-                <h3>📋 Информация</h3>
+                <h3>Информация</h3>
                 <p><strong>Код комнаты:</strong></p>
                 <div class="room-code">{{ room.room_code }}</div>
                 <p><strong>Тип игры:</strong> {{ room.game_type }}</p>
                 <p><strong>Статус:</strong> <span class="badge">{{ room.status }}</span></p>
-                <p><strong>Игроков:</strong> <span id="players-count">{{ players|length }}</span></p>
-
-                <h4>👥 Игроки:</h4>
-                <ul class="players-list" id="players-list">
-                    {% for player in players %}
-                    <li>
-                        <span>{{ player.nickname }}</span>
-                        <span>{{ player.score }} баллов</span>
-                    </li>
-                    {% else %}
-                    <li>Пока нет игроков...</li>
-                    {% endfor %}
-                </ul>
+                <p><strong>Игроков подключено:</strong> <span id="players-count">{{ players|length }}</span></p>
 
                 <!-- Информация о загруженных треках -->
                 <div class="tracks-info" id="tracks-info">
-                    🎵 Загруженных треков: <strong id="tracks-count">0</strong>
+                    Загруженных треков: <strong id="tracks-count">0</strong>
                 </div>
 
-                <!-- 🔥 Кнопки управления С room_code -->
+                <!-- Кнопки управления -->
                 <div class="management-buttons">
                     {% if room.status == 'waiting' %}
                     <button onclick="startGame()" class="btn btn-host">Начать игру</button>
                     {% endif %}
 
-                    <!-- 🔥 Передаём room_code в ссылках -->
                     <a href="{{ url_for('api.host_music', room_code=room.room_code) }}" class="btn btn-music">
                         Управление музыкой
                     </a>
@@ -53,16 +41,70 @@
                 </div>
             </div>
 
+            <!-- ПРАВАЯ КОЛОНКА: Большой экран -->
             <div class="game-screen" id="game-screen">
                 {% if room.status == 'waiting' %}
-                <div>
-                    <h2>⏳ Ожидание игроков...</h2>
-                    <p style="font-size: 1.2rem;">Покажите код комнаты игрокам</p>
+                <div style="width: 100%;">
+                    <h2>Ожидание игроков...</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                        Покажите код комнаты <span style="color: #00ff88; font-weight: 800;">{{ room.room_code }}</span> игрокам
+                    </p>
+
+                    <!-- СПИСОК ИГРОКОВ НА БОЛЬШОМ ЭКРАНЕ -->
+                    <div class="players-section">
+                        <div class="players-header">
+                            <span class="players-icon"></span>
+                            <span class="players-title">Подключившиеся игроки</span>
+                            <span class="players-count" id="players-count-badge">{{ players|length }}</span>
+                        </div>
+                        <div class="players-grid" id="players-list">
+                            {% for player in players %}
+                            <div class="player-card">
+                                <div class="player-avatar">{{ player.nickname[0]|upper }}</div>
+                                <div class="player-info">
+                                    <div class="player-name">{{ player.nickname }}</div>
+                                    <div class="player-score">{{ player.score }} баллов</div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="no-players" style="grid-column: 1 / -1;">
+                                <div class="no-players-icon"></div>
+                                <div>Пока нет игроков...</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </div>
                 {% else %}
-                <div>
-                    <h2>Вопрос #{{ room.current_question }}</h2>
-                    <p style="font-size: 1.2rem;">Игра началась!</p>
+                <!-- ПОСЛЕ НАЧАЛА ИГРЫ -->
+                <div style="width: 100%;">
+                    <h2>Игра идёт</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px;">Игра началась!</p>
+
+                    <!-- ТАБЛИЦА ЛИДЕРОВ ВО ВРЕМЯ ИГРЫ -->
+                    <div class="players-section">
+                        <div class="players-header">
+                            <span class="players-icon"></span>
+                            <span class="players-title">Таблица лидеров</span>
+                            <span class="players-count" id="players-count-badge">{{ players|length }}</span>
+                        </div>
+                        <div class="players-grid" id="players-list">
+                            {% for player in players %}
+                            <div class="player-card">
+                                <div class="player-avatar">{{ player.nickname[0]|upper }}</div>
+                                <div class="player-info">
+                                    <div class="player-name">{{ player.nickname }}</div>
+                                    <div class="player-score">{{ player.score }} баллов</div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="no-players" style="grid-column: 1 / -1;">
+                                <div class="no-players-icon"></div>
+                                <div>Игроки пока не подключились...</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </div>
                 {% endif %}
             </div>
@@ -82,14 +124,6 @@
                 });
         }
 
-        function nextQuestion() {
-            fetch('/api/room/{{ room.room_code }}/next-question', {method: 'POST'})
-                .then(r => r.json())
-                .then(data => {
-                    if (data.success) location.reload();
-                });
-        }
-
         // Загрузка количества треков
         async function loadTracksCount() {
             try {
@@ -100,30 +134,44 @@
                 const gameType = '{{ room.game_type }}';
                 if ((gameType === 'music_test' || gameType === 'guess_melody') && tracks.length === 0) {
                     document.getElementById('tracks-info').innerHTML =
-                        '⚠️ <strong>Нет загруженных треков!</strong> Добавьте музыку перед началом игры.';
-                    document.getElementById('tracks-info').style.background = '#fff3cd';
-                    document.getElementById('tracks-info').style.color = '#856404';
+                        '<strong>Нет загруженных треков!</strong> Добавьте музыку перед началом игры.';
+                    document.getElementById('tracks-info').style.background = 'rgba(255, 215, 0, 0.1)';
+                    document.getElementById('tracks-info').style.color = '#ffd700';
+                    document.getElementById('tracks-info').style.borderColor = '#ffd700';
                 }
             } catch (error) {
                 console.error('Ошибка загрузки треков:', error);
             }
         }
 
+        // Обновление списка игроков на большом экране
         setInterval(() => {
             fetch('/api/room/{{ room.room_code }}/players')
                 .then(r => r.json())
                 .then(players => {
                     const list = document.getElementById('players-list');
-                    document.getElementById('players-count').textContent = players.length;
+                    const countBadge = document.getElementById('players-count-badge');
+                    const countText = document.getElementById('players-count');
+
+                    if (countBadge) countBadge.textContent = players.length;
+                    if (countText) countText.textContent = players.length;
 
                     if (players.length === 0) {
-                        list.innerHTML = '<li>Пока нет игроков...</li>';
+                        list.innerHTML = `
+                            <div class="no-players" style="grid-column: 1 / -1;">
+                                <div class="no-players-icon"></div>
+                                <div>Пока нет игроков...</div>
+                            </div>
+                        `;
                     } else {
                         list.innerHTML = players.map(p => `
-                            <li>
-                                <span>${p.nickname}</span>
-                                <span>${p.score} баллов</span>
-                            </li>
+                            <div class="player-card">
+                                <div class="player-avatar">${p.nickname.charAt(0).toUpperCase()}</div>
+                                <div class="player-info">
+                                    <div class="player-name">${p.nickname}</div>
+                                    <div class="player-score">${p.score} баллов</div>
+                                </div>
+                            </div>
                         `).join('');
                     }
                 });

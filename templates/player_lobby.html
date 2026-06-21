@@ -5,36 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ожидание - Квиз</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        .lobby {
-            text-align: center;
-            padding: 40px 20px;
-        }
-        .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
 </head>
 <body>
     <div class="container">
         <div class="lobby">
             <h1>🎮 {{ player.nickname }}</h1>
-            <p style="font-size: 1.2rem;">Комната: <strong>{{ room.room_code }}</strong></p>
+
+            <div class="room-code-section">
+                <div class="room-code-label">Код комнаты</div>
+                <div class="room-code-display">{{ room.room_code }}</div>
+            </div>
 
             <div class="spinner"></div>
 
-            <h3>⏳ Ожидание начала игры...</h3>
-            <p>Ведущий скоро начнёт игру</p>
+            <h2 class="waiting-title">⏳ Ожидание начала игры...</h2>
+            <p class="waiting-subtitle">Ведущий скоро начнёт игру</p>
         </div>
     </div>
 

@@ -1,5 +1,155 @@
-/* ===== СТИЛИ ДЛЯ СТРАНИЦЫ СОЗДАНИЯ КОМНАТЫ ===== */
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: #1a0a2e;
+    color: #ffffff;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2, h3, h4 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+p {
+    margin-bottom: 15px;
+    color: #e0e0e0;
+}
+
+a {
+    color: #00ff88;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #ff0080;
+    text-decoration: none;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.info-card,
+.upload-card,
+.tracks-list,
+.add-card,
+.questions-list,
+.question-area,
+.game-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-host {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+}
+
+.btn-host:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #00ff88 100%);
+    color: #1a0a2e;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff0080 0%, #ff4081 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff4081 0%, #ff0080 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #cc0000 0%, #ff4444 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 68, 68, 0.4);
+}
+
+.btn-music {
+    background: linear-gradient(135deg, #ff0080 0%, #ff4081 100%);
+    color: white;
+}
+
+.btn-music:hover {
+    background: linear-gradient(135deg, #ff4081 0%, #ff0080 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+}
+
+.btn-questions {
+    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+    color: #1a0a2e;
+}
+
+.btn-questions:hover {
+    background: linear-gradient(135deg, #ffaa00 0%, #ffd700 100%);
+    color: #1a0a2e;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+/* ===== ФОРМЫ ===== */
 .form-group {
     margin-bottom: 20px;
     text-align: left;
@@ -9,115 +159,129 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
-    color: #333;
+    color: #ffffff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .form-control {
     width: 100%;
-    padding: 12px;
-    border: 2px solid #e0e0e0;
+    padding: 15px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
     font-size: 1rem;
+    font-family: inherit;
     transition: all 0.3s;
-    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
 }
 
 .form-control:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #00ff88;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
 }
 
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* ===== ГЛАВНАЯ СТРАНИЦА ===== */
+.main-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.main-buttons .btn {
+    padding: 25px;
+    font-size: 1.3rem;
+}
+
+.join-form {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+}
+
+/* ===== ВЫБОР ТИПА ИГРЫ ===== */
 .game-types {
     display: grid;
     grid-template-columns: 1fr;
     gap: 15px;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
 .game-type-option {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
     cursor: pointer;
     transition: all 0.3s;
-    border: 2px solid transparent;
     display: block;
 }
 
 .game-type-option:hover {
-    background: #e9ecef;
-    border-color: #667eea;
-    transform: translateX(5px);
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    transform: translateX(10px);
 }
 
 .game-type-option.selected {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-color: #667eea;
-}
-
-.game-type-option.selected h3,
-.game-type-option.selected p {
-    color: white !important;
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.15);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
 }
 
 .game-type-option h3 {
     margin: 0 0 8px 0;
-    font-size: 1.2rem;
-    color: #667eea;
+    font-size: 1.3rem;
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .game-type-option p {
     margin: 0;
-    font-size: 0.95rem;
-    color: #666;
+    font-size: 1rem;
+    color: #e0e0e0;
 }
 
 .game-type-option input[type="radio"] {
     display: none;
 }
 
-.back-link {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.back-link a {
-    color: #667eea;
-    text-decoration: none;
-}
-
-.back-link a:hover {
-    text-decoration: underline;
-}
-
-/* ===== СТИЛИ ДЛЯ ПАНЕЛИ ВЕДУЩЕГО ===== */
-
+/* ===== ПАНЕЛЬ ВЕДУЩЕГО ===== */
 .host-panel {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.info-card, .game-screen {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    gap: 25px;
+    margin-top: 30px;
 }
 
 .room-code {
     font-size: 3rem;
-    font-weight: bold;
-    color: #667eea;
+    font-weight: 800;
+    color: #00ff88;
     text-align: center;
-    letter-spacing: 10px;
+    letter-spacing: 8px;
     margin: 20px 0;
-    background: #f8f9fa;
+    background: rgba(0, 255, 136, 0.1);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 15px;
+    border: 2px dashed #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
 }
 
 .players-list {
@@ -127,48 +291,361 @@
 }
 
 .players-list li {
-    padding: 10px;
-    background: #f8f9fa;
-    margin-bottom: 8px;
-    border-radius: 8px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    border-radius: 10px;
     display: flex;
     justify-content: space-between;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s;
+}
+
+.players-list li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
 }
 
 .game-screen {
-    min-height: 400px;
+    min-height: 500px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     text-align: center;
+    padding: 40px;
+    color: white;
+}
+
+.game-screen h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.game-screen p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem;
 }
 
 .badge {
     display: inline-block;
-    padding: 5px 10px;
-    background: #28a745;
+    padding: 6px 15px;
+    background: #00ff88;
+    color: #1a0a2e;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ===== КНОПКИ УПРАВЛЕНИЯ ===== */
+.management-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.management-buttons button,
+.management-buttons a {
+    width: 100%;
+    min-height: 60px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-sizing: border-box;
+    font-family: inherit;
     color: white;
-    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.management-buttons button:hover,
+.management-buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    text-decoration: none;
+    color: white;
+}
+
+.management-buttons button:active {
+    transform: translateY(-1px);
+}
+
+.tracks-info {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #e0e0e0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tracks-info strong {
+    color: #00ff88;
+    font-weight: 700;
+}
+
+/* ===== УПРАВЛЕНИЕ МУЗЫКОЙ ===== */
+.music-panel,
+.questions-panel {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.track-item,
+.question-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.track-item:hover,
+.question-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(10px);
+    border-color: #00ff88;
+}
+
+.track-info,
+.question-info {
+    flex: 1;
+}
+
+.track-title,
+.question-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.track-artist {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.question-meta {
+    color: #e0e0e0;
     font-size: 0.9rem;
 }
 
-/* ===== СТИЛИ ДЛЯ ЛОББИ ИГРОКА ===== */
+.question-meta span {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+}
 
+.track-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-sm {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ===== ИГРОВОЙ ЭКРАН ===== */
+.game-container {
+    text-align: center;
+    padding: 30px;
+}
+
+.score {
+    font-size: 1.5rem;
+    color: #00ff88;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.game-type-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.answer-btn {
+    padding: 25px;
+    font-size: 1.1rem;
+    border: 2px solid #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.answer-btn:hover {
+    background: #00ff88;
+    color: #1a0a2e;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+.answer-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== АУДИО ПЛЕЕР ===== */
+.audio-player {
+    margin: 30px 0;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.audio-player h4 {
+    margin: 0 0 20px 0;
+    color: #00ff88;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.play-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: 700;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.play-btn:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #00ff88 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+.play-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.playing {
+    background: linear-gradient(135deg, #ff0080 0%, #ff4081 100%) !important;
+    color: white !important;
+}
+
+.audio-status {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #e0e0e0;
+}
+
+/* ===== ПРОГРЕСС ИГРЫ ===== */
+.rounds-info {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88 0%, #00cc6a 100%);
+    transition: width 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* ===== ЛОББИ ИГРОКА ===== */
 .lobby {
     text-align: center;
-    padding: 40px 20px;
+    padding: 50px 20px;
 }
 
 .spinner {
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #667eea;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #00ff88;
     border-radius: 50%;
     width: 50px;
     height: 50px;
     animation: spin 1s linear infinite;
-    margin: 20px auto;
+    margin: 30px auto;
 }
 
 @keyframes spin {
@@ -176,162 +653,646 @@
     100% { transform: rotate(360deg); }
 }
 
-/* ===== СТИЛИ ДЛЯ ИГРЫ ===== */
-
-.game-container {
-    text-align: center;
-    padding: 20px;
-}
-
-.score {
-    font-size: 1.5rem;
-    color: #667eea;
-    font-weight: bold;
-}
-
-.question-area {
-    background: white;
-    padding: 30px;
+/* ===== ЭКРАН ОКОНЧАНИЯ ИГРЫ ===== */
+.game-over {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    padding: 50px;
     border-radius: 15px;
+    margin: 30px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.game-over h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #00ff88;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.final-score {
+    font-size: 3rem;
+    font-weight: 800;
     margin: 20px 0;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
 }
 
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+/* ===== НАВИГАЦИЯ ===== */
+.back-link {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.back-link a {
+    color: #00ff88;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.back-link a:hover {
+    color: #ff0080;
+}
+
+.navigation-buttons {
+    margin-top: 30px;
+    display: flex;
     gap: 15px;
-    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.answer-btn {
-    padding: 20px;
-    font-size: 1.1rem;
-    border: 2px solid #667eea;
-    background: white;
-    color: #667eea;
+.btn-nav {
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    display: inline-block;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-back-host {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+}
+
+.btn-back-host:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #00ff88 100%);
+    color: #1a0a2e;
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+.btn-back-home {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-back-home:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-3px);
+}
+
+/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #e0e0e0;
+}
+
+.empty-state .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* ===== СЧЁТЧИКИ ===== */
+.tracks-count,
+.questions-count {
+    background: #00ff88;
+    color: #1a0a2e;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+/* ===== СТАТУСНЫЕ СООБЩЕНИЯ ===== */
+.status-message {
+    padding: 15px;
     border-radius: 10px;
-    cursor: pointer;
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.status-success {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+.status-error {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+    border: 1px solid #ff4444;
+}
+
+.status-loading {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+/* ===== НЕТ КОНТЕНТА ===== */
+.no-content {
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+/* ===== ЭКРАН ОЖИДАНИЯ ===== */
+.waiting-screen {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 60px;
+    max-width: 900px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.waiting-icon {
+    font-size: 5rem;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.waiting-title {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.waiting-subtitle {
+    font-size: 1.3rem;
+    color: #e0e0e0;
+    margin-bottom: 50px;
+}
+
+.room-code-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.room-code-label {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.room-code-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 15px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+/* ===== СЕКЦИЯ ИГРОКОВ ===== */
+.players-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 40px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.players-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.players-count {
+    background: #00ff88;
+    color: #1a0a2e;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    margin-left: 15px;
+    font-weight: 700;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.player-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s;
 }
 
-.answer-btn:hover {
-    background: #667eea;
-    color: white;
+.player-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: #00ff88;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
 }
 
-.answer-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-/* ===== КНОПКИ УПРАВЛЕНИЯ ===== */
-.management-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-    width: 100%;
-}
-
-.management-buttons button,
-.management-buttons a {
-    width: 100%;
-    min-height: 50px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 500;
-    text-align: center;
-    text-decoration: none;
+.player-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-sizing: border-box;
+    margin-right: 15px;
+    color: #1a0a2e;
+    font-weight: 700;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.player-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.player-name {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-score {
+    color: #00ff88;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.no-players {
+    text-align: center;
+    padding: 40px;
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+.no-players-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* ===== ФОРМА ПОДКЛЮЧЕНИЯ ===== */
+.join-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 40px 20px;
+}
+
+.join-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.join-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.join-form .form-group {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.join-form .form-control {
+    width: 100%;
+    height: 55px;
+    padding: 0 25px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    font-size: 1.1rem;
     font-family: inherit;
-    color: white;
+    transition: all 0.3s;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    box-sizing: border-box;
 }
 
-.management-buttons button:hover,
-.management-buttons a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+.join-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.join-form .form-control:focus {
+    outline: none;
+    border-color: #00ff88;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
+}
+
+.join-btn {
+    width: 100%;
+    height: 55px;
+    padding: 0 25px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-sizing: border-box;
+    margin-top: 10px;
+}
+
+.join-btn:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #00ff88 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+    color: #1a0a2e;
+}
+
+.join-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Кнопка "Я ведущий" */
+.host-btn {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a0a2e;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
     text-decoration: none;
-    color: white;
+    display: inline-block;
 }
 
-/* Кнопка "Начать игру" */
-.btn-host {
-    background: #5cb85c;
+.host-btn:hover {
+    background: linear-gradient(135deg, #00cc6a 0%, #00ff88 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+    text-decoration: none;
+    color: #1a0a2e;
 }
 
-.btn-host:hover {
-    background: #4cae4c;
-    color: white;
+/* ===== ИГРОКИ НА БОЛЬШОМ ЭКРАНЕ ===== */
+.game-screen .players-section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
 }
 
-/* Кнопка "Следующий вопрос" */
-.btn-primary {
-    background: #4a90e2;
+.game-screen .players-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
 }
 
-.btn-primary:hover {
-    background: #357abd;
-    color: white;
+.game-screen .players-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-/* Кнопка "Управление музыкой" */
-.btn-music {
-    background: #e91e63;
+.game-screen .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
 }
 
-.btn-music:hover {
-    background: #c2185b;
-    color: white;
+.game-screen .player-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s;
+    animation: playerAppear 0.5s ease-out;
 }
 
-/* Кнопка "Управление вопросами" */
-.btn-questions {
-    background: #ff9800;
+@keyframes playerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.btn-questions:hover {
-    background: #f57c00;
-    color: white;
+.game-screen .player-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    border-color: #00ff88;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
 }
 
-.btn-host:hover {
-    background: #4cae4c;
-    border-color: #4cae4c;
-    color: white;
-    box-shadow: 0 4px 8px rgba(92, 184, 92, 0.3);
+.game-screen .player-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    color: #1a0a2e;
+    font-weight: 700;
+    font-size: 1.3rem;
+    flex-shrink: 0;
 }
 
-/* Кнопка "Управление музыкой" */
-.btn-music {
-    background: #e91e63;
-    color: white;
-    border-color: #e91e63;
+.game-screen .player-info {
+    flex: 1;
+    overflow: hidden;
 }
 
-.btn-music:hover {
-    background: #c2185b;
-    border-color: #c2185b;
-    color: white;
-    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+.game-screen .player-name {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Кнопка "Управление вопросами" */
-.btn-questions {
-    background: #2196f3;
-    color: white;
-    border-color: #2196f3;
+.game-screen .player-score {
+    color: #00ff88;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 5px;
 }
 
-.btn-questions:hover {
-    background: #1976d2;
-    border-color: #1976d2;
-    color: white;
-    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+.game-screen .no-players {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+.game-screen .no-players-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .host-panel,
+    .music-panel,
+    .questions-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .main-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .track-item,
+    .question-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .track-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .room-code {
+        font-size: 2rem;
+        letter-spacing: 5px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .room-code-display {
+        font-size: 2.5rem;
+        letter-spacing: 8px;
+    }
+
+    .waiting-title {
+        font-size: 2rem;
+    }
+
+    .join-card {
+        padding: 30px 20px;
+    }
+
+    .join-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    .join-form .form-control {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+
+    .join-btn,
+    .host-btn {
+        padding: 18px;
+        font-size: 1.1rem;
+    }
 }
